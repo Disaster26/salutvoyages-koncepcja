@@ -1,4 +1,5 @@
 src.html
+src.tpl
 *.part
 build.py
 gen.py
