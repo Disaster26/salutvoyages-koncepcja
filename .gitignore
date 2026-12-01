@@ -3,3 +3,8 @@ src.tpl
 *.part
 build.py
 gen.py
+strony_oferty.py
+styl_dodatki.py
+dane_oferty.py
+zdjecia_stare.json
+__pycache__/
