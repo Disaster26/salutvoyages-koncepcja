@@ -102,5 +102,17 @@
     if(q.get(Bb)&&sel.querySelector('option[value="'+q.get(Bb)+'"]'))sel.value=q.get(Bb);
     run();
   }
+
+  /* formularz rezerwacji: kolejni uczestnicy, sprawdzenie pol, komunikat */
+  var rz=document.getElementById('rez');
+  if(rz){
+    var lista=document.getElementById('ucz-lista'),dod=document.getElementById('ucz-dodaj'),ile=1;
+    dod.addEventListener('click',function(){ile++;var d=document.createElement('div');d.className='ucz';
+      d.innerHTML='<h3>Uczestnik '+ile+'</h3><div class="pola trzy"><div><label for="u'+ile+'-i">Imię</label><input id="u'+ile+'-i" name="u'+ile+'_imie" required></div><div><label for="u'+ile+'-n">Nazwisko</label><input id="u'+ile+'-n" name="u'+ile+'_nazwisko" required></div><div><label for="u'+ile+'-d">Data urodzenia</label><input id="u'+ile+'-d" name="u'+ile+'_data" type="date" required></div></div>';
+      lista.appendChild(d);d.querySelector('input').focus()});
+    rz.addEventListener('submit',function(e){e.preventDefault();var ok=true;
+      [].forEach.call(rz.querySelectorAll('[required]'),function(i){var v=i.type==='checkbox'?(i.checked?'1':''):i.value.trim();var bad=!v||(i.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));i.setAttribute('aria-invalid',bad);if(bad&&ok){ok=false;i.focus()}});
+      if(!ok)return;document.getElementById('rez-msg').hidden=false;document.getElementById('rez-msg').scrollIntoView({block:'center',behavior:'smooth'})});
+  }
   var r=document.getElementById('rok');if(r)r.textContent=new Date().getFullYear();
 })();
