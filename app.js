@@ -60,8 +60,28 @@
     if(e.key==='ArrowRight')pokaz(cur+1);if(e.key==='ArrowLeft')pokaz(cur-1);
   });
 
+  /* ochrona formularzy przed botami: pole-pulapka, minimalny czas wypelnienia, limit wysylek, bez linkow i HTML w polach */
+  var T0=Date.now();
+  [].forEach.call(document.querySelectorAll('form input[name="sv_ts"]'),function(i){if(!i.value)i.value=T0});
+  function blad(form,t){var b=form.querySelector('.blad');if(!b){b=document.createElement('p');b.className='blad';b.setAttribute('role','alert');form.querySelector('[type=submit]').insertAdjacentElement('afterend',b)}b.textContent=t;b.hidden=!t}
+  function ochrona(form){
+    var hp=form.querySelector('input[name="www"]');if(hp&&hp.value)return 'bot';
+    if(Date.now()-T0<4000)return 'Formularz został wysłany zbyt szybko. Sprawdź dane i kliknij jeszcze raz.';
+    var zle=null;
+    [].forEach.call(form.querySelectorAll('input[type=text],input:not([type]),input[type=email],input[type=tel],textarea'),function(i){if(i.name==='www')return;var v=i.value,ta=i.tagName==='TEXTAREA',ln=(v.match(/https?:\/\/|www\./gi)||[]).length;
+      if(/[<>]/.test(v)||(!ta&&ln)||(ta&&ln>1)){i.setAttribute('aria-invalid','true');if(!zle)zle=i}});
+    if(zle){zle.focus();return 'Usuń z pól znaki < > oraz adresy stron (w uwagach można podać najwyżej jeden link).'}
+    var tel=form.querySelector('input[type=tel]');
+    if(tel&&tel.value.trim()&&!/^[0-9 +()\-]{7,20}$/.test(tel.value.trim())){tel.setAttribute('aria-invalid','true');tel.focus();return 'Podaj numer telefonu, np. 512 45 40 40.'}
+    try{var k='sv_wysylki',L=JSON.parse(localStorage.getItem(k)||'[]').filter(function(x){return Date.now()-x<3600000});
+      if(L.length>=3)return 'Z tej przeglądarki wysłano już kilka zgłoszeń w ciągu godziny. Zadzwoń: 512 45 40 40.';
+      L.push(Date.now());localStorage.setItem(k,JSON.stringify(L))}catch(x){}
+    return '';
+  }
+  function wymagane(form){var ok=true;[].forEach.call(form.querySelectorAll('[required]'),function(i){var v=i.type==='checkbox'?(i.checked?'1':''):i.value.trim();var bad=!v||(i.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));i.setAttribute('aria-invalid',bad);if(bad&&ok){ok=false;i.focus()}});return ok}
+
   var f=document.getElementById('form'),msg=document.getElementById('msg');
-  if(f)f.addEventListener('submit',function(e){e.preventDefault();var ok=true;[].forEach.call(f.querySelectorAll('[required]'),function(i){var v=i.type==='checkbox'?(i.checked?'1':''):i.value.trim();var bad=!v||(i.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));i.setAttribute('aria-invalid',bad);if(bad&&ok){ok=false;i.focus()}});if(!ok)return;msg.hidden=false;f.reset()});
+  if(f)f.addEventListener('submit',function(e){e.preventDefault();blad(f,'');if(!wymagane(f))return;var o=ochrona(f);if(o&&o!=='bot'){blad(f,o);return}msg.hidden=false;f.reset()});
 
   /* menu: grupy rozwijane (klik w strzalke, na telefonie akordeon), Escape i klik obok zamykaja */
   var subs=[].slice.call(document.querySelectorAll('.menu .sub'));
@@ -107,12 +127,11 @@
   var rz=document.getElementById('rez');
   if(rz){
     var lista=document.getElementById('ucz-lista'),dod=document.getElementById('ucz-dodaj'),ile=1;
-    dod.addEventListener('click',function(){ile++;var d=document.createElement('div');d.className='ucz';
-      d.innerHTML='<h3>Uczestnik '+ile+'</h3><div class="pola trzy"><div><label for="u'+ile+'-i">Imię</label><input id="u'+ile+'-i" name="u'+ile+'_imie" required></div><div><label for="u'+ile+'-n">Nazwisko</label><input id="u'+ile+'-n" name="u'+ile+'_nazwisko" required></div><div><label for="u'+ile+'-d">Data urodzenia</label><input id="u'+ile+'-d" name="u'+ile+'_data" type="date" required></div></div>';
+    dod.addEventListener('click',function(){if(ile>=40)return;ile++;var d=document.createElement('div');d.className='ucz';
+      d.innerHTML='<h3>Uczestnik '+ile+'</h3><div class="pola trzy"><div><label for="u'+ile+'-i">Imię</label><input id="u'+ile+'-i" name="u'+ile+'_imie" maxlength="60" required></div><div><label for="u'+ile+'-n">Nazwisko</label><input id="u'+ile+'-n" name="u'+ile+'_nazwisko" maxlength="60" required></div><div><label for="u'+ile+'-d">Data urodzenia</label><input id="u'+ile+'-d" name="u'+ile+'_data" type="date" required></div></div>';
       lista.appendChild(d);d.querySelector('input').focus()});
-    rz.addEventListener('submit',function(e){e.preventDefault();var ok=true;
-      [].forEach.call(rz.querySelectorAll('[required]'),function(i){var v=i.type==='checkbox'?(i.checked?'1':''):i.value.trim();var bad=!v||(i.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));i.setAttribute('aria-invalid',bad);if(bad&&ok){ok=false;i.focus()}});
-      if(!ok)return;document.getElementById('rez-msg').hidden=false;document.getElementById('rez-msg').scrollIntoView({block:'center',behavior:'smooth'})});
+    rz.addEventListener('submit',function(e){e.preventDefault();blad(rz,'');if(!wymagane(rz))return;var o=ochrona(rz);if(o&&o!=='bot'){blad(rz,o);return}
+      document.getElementById('rez-msg').hidden=false;document.getElementById('rez-msg').scrollIntoView({block:'center',behavior:'smooth'})});
   }
   var r=document.getElementById('rok');if(r)r.textContent=new Date().getFullYear();
 })();

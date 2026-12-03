@@ -713,6 +713,8 @@ legend{font-weight:700;font-size:1.02rem;padding:0;margin-bottom:10px}
 .rez .info{color:var(--mut);font-size:.95rem;margin-top:10px}
 .rez .dodaj{margin-top:16px}
 .rez [aria-invalid=true]{border-color:var(--red)!important;box-shadow:0 0 0 2px #f6c9cf}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.blad{margin-top:12px;background:#fdecee;color:#7a0a19;border-radius:3px;padding:12px 16px;font-weight:600}
 .rez .ok{margin-top:16px;background:#eef7ef;border-radius:3px;padding:16px 18px;font-weight:600}
 .rez .podsum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0}
 .rez .podsum dt{color:var(--mut)}
@@ -747,19 +749,19 @@ legend{font-weight:700;font-size:1.02rem;padding:0;margin-bottom:10px}
 <main id="tresc">
 <section class="ph bez" aria-labelledby="h1"><div class="wrap"><div><nav class="okr" aria-label="Okruszki"><a href="../../../">Strona główna</a><span aria-hidden="true">/</span><a href="../../../aktualne-wyjazdy/">Aktualne wyjazdy</a><span aria-hidden="true">/</span><a href="../../../aktualne-wyjazdy/istria-trio/">Chorwacja - Istria</a><span aria-hidden="true">/</span><b>Rezerwacja</b></nav><h1 id="h1">Rezerwacja: Perełki Istrii: TRIO Chorwacja, Słowenia, Włochy</h1><p class="lead">Wypełnij formularz, a rezerwacja trafi mailem do biura. Potwierdzimy ją telefonicznie lub mailowo i prześlemy umowę zgłoszeniową. Rezerwacja jest wiążąca po wpłacie 1 raty.</p></div></div></section>
 <section class="sek szary" aria-label="Formularz rezerwacji"><div class="wrap">
-<form class="rez" id="rez" novalidate data-wyjazd="Perełki Istrii: TRIO Chorwacja, Słowenia, Włochy (08-14.05.2027)">
+<form class="rez" id="rez" method="post" action="#" novalidate data-wyjazd="Perełki Istrii: TRIO Chorwacja, Słowenia, Włochy (08-14.05.2027)">
 <fieldset><legend>Wyjazd</legend><dl class="podsum"><dt>Wyjazd</dt><dd>Perełki Istrii: TRIO Chorwacja, Słowenia, Włochy</dd><dt>Termin</dt><dd>08-14.05.2027</dd><dt>Cena</dt><dd>3 290 zł za osobę</dd><dt>Symbol</dt><dd>maj27/IstriaTrio</dd></dl></fieldset>
 <fieldset><legend>Osoba zgłaszająca</legend><div class="pola">
-<div><label for="r-i">Imię</label><input id="r-i" name="imie" autocomplete="given-name" required></div>
-<div><label for="r-n">Nazwisko</label><input id="r-n" name="nazwisko" autocomplete="family-name" required></div>
-<div><label for="r-e">E-mail</label><input id="r-e" name="email" type="email" autocomplete="email" required></div>
-<div><label for="r-t">Telefon</label><input id="r-t" name="tel" type="tel" autocomplete="tel" required></div>
-<div class="cale"><label for="r-a">Adres (ulica i numer)</label><input id="r-a" name="adres" autocomplete="street-address" required></div>
-<div><label for="r-k">Kod pocztowy</label><input id="r-k" name="kod" autocomplete="postal-code" inputmode="numeric" required></div>
-<div><label for="r-m">Miejscowość</label><input id="r-m" name="miasto" autocomplete="address-level2" required></div>
+<div><label for="r-i">Imię</label><input id="r-i" name="imie" autocomplete="given-name" maxlength="60" required></div>
+<div><label for="r-n">Nazwisko</label><input id="r-n" name="nazwisko" autocomplete="family-name" maxlength="60" required></div>
+<div><label for="r-e">E-mail</label><input id="r-e" name="email" type="email" autocomplete="email" maxlength="120" required></div>
+<div><label for="r-t">Telefon</label><input id="r-t" name="tel" type="tel" autocomplete="tel" maxlength="20" pattern="[0-9 +()\-](7, 20)" required></div>
+<div class="cale"><label for="r-a">Adres (ulica i numer)</label><input id="r-a" name="adres" autocomplete="street-address" maxlength="120" required></div>
+<div><label for="r-k">Kod pocztowy</label><input id="r-k" name="kod" autocomplete="postal-code" inputmode="numeric" maxlength="10" required></div>
+<div><label for="r-m">Miejscowość</label><input id="r-m" name="miasto" autocomplete="address-level2" maxlength="60" required></div>
 </div></fieldset>
 <fieldset><legend>Uczestnicy</legend><div id="ucz-lista">
-<div class="ucz"><h3>Uczestnik 1</h3><div class="pola trzy"><div><label for="u1-i">Imię</label><input id="u1-i" name="u1_imie" required></div><div><label for="u1-n">Nazwisko</label><input id="u1-n" name="u1_nazwisko" required></div><div><label for="u1-d">Data urodzenia</label><input id="u1-d" name="u1_data" type="date" required></div></div></div>
+<div class="ucz"><h3>Uczestnik 1</h3><div class="pola trzy"><div><label for="u1-i">Imię</label><input id="u1-i" name="u1_imie" maxlength="60" required></div><div><label for="u1-n">Nazwisko</label><input id="u1-n" name="u1_nazwisko" maxlength="60" required></div><div><label for="u1-d">Data urodzenia</label><input id="u1-d" name="u1_data" type="date" required></div></div></div>
 </div><button type="button" class="btn jas dodaj" id="ucz-dodaj">Dodaj uczestnika</button>
 <p class="info">Dane uczestników są potrzebne do umowy i ubezpieczenia.</p></fieldset>
 <fieldset><legend>Wyjazd i zakwaterowanie</legend><div class="pola">
@@ -768,11 +770,11 @@ legend{font-weight:700;font-size:1.02rem;padding:0;margin-bottom:10px}
 </div><div class="opc">
 <label><input type="checkbox" name="dodatkowe_miejsce"> Chcę dokupić dodatkowe miejsce w autokarze (2 fotele obok siebie, cena u Organizatora)</label>
 <label><input type="checkbox" name="rezygnacja"> Proszę o informację o ubezpieczeniu od rezygnacji (polisę można też kupić online w zakładce <a href="../../../oferta/hotele-ubezpieczenia-i-inne/#ubezpieczenia">Ubezpieczenia</a>)</label>
-</div><div class="pola" style="margin-top:12px"><div class="cale"><label for="r-uw">Uwagi (opcjonalnie)</label><textarea id="r-uw" name="uwagi" placeholder="np. dieta, preferencje co do rat, inne miejsce wsiadania"></textarea></div></div></fieldset>
+</div><div class="pola" style="margin-top:12px"><div class="cale"><label for="r-uw">Uwagi (opcjonalnie)</label><textarea id="r-uw" name="uwagi" maxlength="2000" placeholder="np. dieta, preferencje co do rat, inne miejsce wsiadania"></textarea></div></div></fieldset>
 <fieldset><legend>Zgody</legend>
 <label class="zg"><input type="checkbox" name="regulamin" required> <span>Akceptuję regulamin oraz warunki rezerwacji (<a href="https://salutvoyages.pl/pdf/warunki_uczestnictwa.pdf" rel="noopener">warunki uczestnictwa</a>).</span></label>
 <label class="zg"><input type="checkbox" name="rodo" required> <span>Zapoznałem/-am się z <a href="../../../polityka-prywatnosci/">polityką prywatności</a> oraz wyrażam zgodę na przetwarzanie danych osobowych w celu realizacji rezerwacji.</span></label>
-<button class="btn" type="submit" style="margin-top:14px">Wyślij rezerwację</button>
+<div class="hp" aria-hidden="true"><label for="r-www">Nie wypełniaj tego pola</label><input id="r-www" name="www" type="text" tabindex="-1" autocomplete="off"></div><input type="hidden" name="sv_ts" value=""><input type="hidden" name="sv_nonce" value=""><input type="hidden" name="action" value="sv_formularz"><input type="hidden" name="typ" value="rezerwacja"><input type="hidden" name="wyjazd" value="Perełki Istrii: TRIO Chorwacja, Słowenia, Włochy (08-14.05.2027)"><button class="btn" type="submit" style="margin-top:14px">Wyślij rezerwację</button>
 <p class="ok" id="rez-msg" hidden>Dziękujemy. To podgląd strony - na gotowej stronie rezerwacja trafi mailem na info@salutvoyages.pl, a na Twój adres przyjdzie potwierdzenie.</p>
 </fieldset></form></div></section>
 </main>

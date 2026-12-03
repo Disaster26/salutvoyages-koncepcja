@@ -713,6 +713,8 @@ legend{font-weight:700;font-size:1.02rem;padding:0;margin-bottom:10px}
 .rez .info{color:var(--mut);font-size:.95rem;margin-top:10px}
 .rez .dodaj{margin-top:16px}
 .rez [aria-invalid=true]{border-color:var(--red)!important;box-shadow:0 0 0 2px #f6c9cf}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.blad{margin-top:12px;background:#fdecee;color:#7a0a19;border-radius:3px;padding:12px 16px;font-weight:600}
 .rez .ok{margin-top:16px;background:#eef7ef;border-radius:3px;padding:16px 18px;font-weight:600}
 .rez .podsum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0}
 .rez .podsum dt{color:var(--mut)}
@@ -747,16 +749,16 @@ legend{font-weight:700;font-size:1.02rem;padding:0;margin-bottom:10px}
 <main id="tresc">
 <section class="ph bez" aria-label="Nagłówek" style="padding-bottom:0"><div class="wrap"><div><nav class="okr" aria-label="Okruszki"><a href="../">Strona główna</a><span aria-hidden="true">/</span><b>Zapytaj o wyjazd</b></nav></div></div></section><section class="sek" id="zaplanuj" aria-labelledby="h-pl"><div class="wrap plan">
 <div><h1 id="h-pl">Zapytaj o wyjazd: uszyj go z nami</h1><p class="lead">Zaznacz kilka rzeczy, a obok powstanie gotowe zapytanie. Wysyłasz je jednym kliknięciem, a my odpisujemy z propozycją programu i wyceną.</p>
-<form id="form" novalidate>
+<form id="form" method="post" action="#" novalidate>
 <fieldset><legend>Kto jedzie?</legend><div class="wyb"><input type="radio" name="kto" id="kto0" value="Klasa / szkoła" checked><label for="kto0">Klasa / szkoła</label><input type="radio" name="kto" id="kto1" value="Firma"><label for="kto1">Firma</label><input type="radio" name="kto" id="kto2" value="Grupa dorosłych"><label for="kto2">Grupa dorosłych</label><input type="radio" name="kto" id="kto3" value="Seniorzy"><label for="kto3">Seniorzy</label><input type="radio" name="kto" id="kto4" value="Rodzina / znajomi"><label for="kto4">Rodzina / znajomi</label><input type="radio" name="kto" id="kto5" value="Tylko ja lub we dwoje"><label for="kto5">Tylko ja lub we dwoje</label></div></fieldset>
 <fieldset><legend>Dokąd?</legend><div class="wyb"><input type="radio" name="dokad" id="dokad0" value="Polska"><label for="dokad0">Polska</label><input type="radio" name="dokad" id="dokad1" value="Francja" checked><label for="dokad1">Francja</label><input type="radio" name="dokad" id="dokad2" value="Inny kraj w Europie"><label for="dokad2">Inny kraj w Europie</label><input type="radio" name="dokad" id="dokad3" value="Dalej w świat"><label for="dokad3">Dalej w świat</label><input type="radio" name="dokad" id="dokad4" value="Jeszcze nie wiemy"><label for="dokad4">Jeszcze nie wiemy</label></div></fieldset>
-<div class="pola trzy"><div><label for="p-os">Ile osób?</label><input id="p-os" name="osoby" type="number" min="1" value="28" inputmode="numeric"></div><div><label for="p-dni">Ile dni?</label><input id="p-dni" name="dni" type="number" min="1" value="5" inputmode="numeric"></div><div><label for="p-kiedy">Kiedy?</label><select id="p-kiedy" name="kiedy"><option>Styczeń</option><option>Luty</option><option>Marzec</option><option>Kwiecień</option><option selected>Maj</option><option>Czerwiec</option><option>Lipiec</option><option>Sierpień</option><option>Wrzesień</option><option>Październik</option><option>Listopad</option><option>Grudzień</option><option>Termin elastyczny</option></select></div></div>
-<div class="pola"><div class="cale"><label for="p-uw">Coś jeszcze? (opcjonalnie)</label><textarea id="p-uw" name="uwagi" placeholder="np. klasa 7b z rozszerzonym francuskim, chcemy zobaczyć Luwr i Wersal"></textarea></div>
-<div><label for="f-i">Imię i nazwisko</label><input id="f-i" name="imie" autocomplete="name" required></div>
-<div><label for="f-e">E-mail</label><input id="f-e" name="email" type="email" autocomplete="email" required></div>
-<div><label for="f-t">Telefon (opcjonalnie)</label><input id="f-t" name="tel" type="tel" autocomplete="tel"></div>
-<div><label for="f-s">Szkoła, firma lub grupa (opcjonalnie)</label><input id="f-s" name="grupa" autocomplete="organization"></div>
-<label class="zg cale"><input type="checkbox" required> Zgadzam się na kontakt w sprawie oferty i przetwarzanie moich danych w tym celu.</label></div>
+<div class="pola trzy"><div><label for="p-os">Ile osób?</label><input id="p-os" name="osoby" type="number" min="1" max="999" value="28" inputmode="numeric"></div><div><label for="p-dni">Ile dni?</label><input id="p-dni" name="dni" type="number" min="1" max="60" value="5" inputmode="numeric"></div><div><label for="p-kiedy">Kiedy?</label><select id="p-kiedy" name="kiedy"><option>Styczeń</option><option>Luty</option><option>Marzec</option><option>Kwiecień</option><option selected>Maj</option><option>Czerwiec</option><option>Lipiec</option><option>Sierpień</option><option>Wrzesień</option><option>Październik</option><option>Listopad</option><option>Grudzień</option><option>Termin elastyczny</option></select></div></div>
+<div class="pola"><div class="cale"><label for="p-uw">Coś jeszcze? (opcjonalnie)</label><textarea id="p-uw" name="uwagi" maxlength="2000" placeholder="np. klasa 7b z rozszerzonym francuskim, chcemy zobaczyć Luwr i Wersal"></textarea></div>
+<div><label for="f-i">Imię i nazwisko</label><input id="f-i" name="imie" autocomplete="name" maxlength="80" required></div>
+<div><label for="f-e">E-mail</label><input id="f-e" name="email" type="email" autocomplete="email" maxlength="120" required></div>
+<div><label for="f-t">Telefon (opcjonalnie)</label><input id="f-t" name="tel" type="tel" autocomplete="tel" maxlength="20" pattern="[0-9 +()\-](7, 20)"></div>
+<div><label for="f-s">Szkoła, firma lub grupa (opcjonalnie)</label><input id="f-s" name="grupa" autocomplete="organization" maxlength="120"></div>
+<div class="hp" aria-hidden="true"><label for="f-www">Nie wypełniaj tego pola</label><input id="f-www" name="www" type="text" tabindex="-1" autocomplete="off"></div><input type="hidden" name="sv_ts" value=""><input type="hidden" name="sv_nonce" value=""><input type="hidden" name="action" value="sv_formularz"><input type="hidden" name="typ" value="zapytanie"><label class="zg cale"><input type="checkbox" name="zgoda" required> Zgadzam się na kontakt w sprawie oferty i przetwarzanie moich danych w tym celu.</label></div>
 <button class="btn" type="submit">Wyślij zapytanie</button>
 <p class="ok" id="msg" hidden>Dziękujemy. To podgląd strony - na gotowej stronie zapytanie trafi na info@salutvoyages.pl.</p>
 </form></div>
